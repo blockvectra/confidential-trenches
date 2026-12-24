@@ -10,7 +10,7 @@
 // makes no network call and reads no token.
 // The live run, in order, stopping at the first refusal:
 //   1. the commit's apps/helper/Dockerfile answers 200 on raw.githubusercontent.com (the server must fetch that commit);
-//   2. the primary IP ct-helper-ipv4 is 203.0.113.30 in fsn1 and assigned to nothing;
+//   2. the primary IP ct-helper-ipv4 matches HELPER_PRIMARY_IP in fsn1 and is assigned to nothing;
 //   3. no server named ct-helper exists in the project;
 //   4. the firewall ct-helper-web (inbound tcp 80, tcp 443 and udp 443 only, so public 22 is closed) is reused when its
 //      rules equal these, else made;
@@ -27,7 +27,7 @@ export const NAME = "ct-helper";
 export const LOCATION = "fsn1";
 export const IMAGE = "ubuntu-24.04";
 // made on 31 Oct 21:00:59Z (merge note M326 (5)); the A record of HOST points at it
-export const PRIMARY_IP = { id: 159313479, name: "ct-helper-ipv4", ip: "203.0.113.30" };
+export const PRIMARY_IP = { id: Number(process.env.HELPER_PRIMARY_IP_ID ?? 1000001), name: "ct-helper-ipv4", ip: process.env.HELPER_PRIMARY_IP ?? "192.0.2.1" };
 // CX23 (owner-decisions.md:344), then the nearest types in fsn1 by price (markets paper V10-V12)
 export const TYPES = ["cx23", "cax11", "cx33", "cpx22"];
 // Hetzner's answers that mean "this type cannot be placed now" (hcloud-go hcloud/error.go)
