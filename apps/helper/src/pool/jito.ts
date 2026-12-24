@@ -23,7 +23,7 @@ import { SOLANA_KEYLESS_PATH_INTERVAL_MS } from "@blindfill/kit";
 /**
  * The mainnet block engines, each bundle-only: the eight regional ones of docs.jito.wtf/lowlatencytxnsend (read
  * 2026-11-03 04:36Z). Not the global mainnet.block-engine.jito.wtf: it is DNS for one of these (it resolved to
- * singapore's 202.8.11.169 and .170 on two resolvers, 2026-11-03 04:36Z), so it shares that region's limit.
+ * singapore.mainnet.block-engine.jito.wtf on two resolvers, 2026-11-03 04:36Z), so it shares that region's limit.
  */
 export const SOLANA_JITO_BLOCK_ENGINES: readonly string[] = Object.freeze(
   ["amsterdam", "dublin", "frankfurt", "london", "ny", "slc", "singapore", "tokyo"].map(

@@ -36,7 +36,7 @@ test("the plan: inbound 80 and 443 only (public 22 closed), fsn1 on the primary 
   assert.equal(TYPES[0], "cx23");
   for (const s of p.servers) {
     assert.equal(s.location, "fsn1");
-    assert.deepEqual(s.public_net, { enable_ipv4: true, enable_ipv6: false, ipv4: 159313479 });
+    assert.deepEqual(s.public_net, { enable_ipv4: true, enable_ipv6: false, ipv4: PRIMARY_IP.id });
     assert.ok(Buffer.byteLength(s.user_data) < 32 * 1024, "Hetzner's user_data limit");
   }
   assert.throws(() => cloudInit("main"), /40-hex/);
@@ -110,7 +110,7 @@ test("live path: checks the commit, the IP, no duplicate, makes the firewall, sk
   const text = c.out.join("\n");
   assert.ok(!text.includes(TOKEN) && !text.includes(ROOTPW), text);
   assert.match(text, /cx23 in fsn1 unavailable/);
-  assert.match(text, /server ct-helper made: id 99, cax11 in fsn1, 91\.99\.5\.177/);
+  assert.ok(text.includes(`server ct-helper made: id 99, cax11 in fsn1, ${PRIMARY_IP.ip}`), text);
 });
 
 test("live path refuses before making anything: the IP already assigned, a ct-helper already there", async () => {
