@@ -71,7 +71,7 @@
     "sha384": "sha384-T4JS5ZGdyqZ3fgraPytTlSUplld9goGzYSe+hD6evSD4kfwvHUgoyFZgytQ7dMwL"
    }
   },
-  "source": "harness, /workspace/Downloads/confidential-trenches-public/.claude/worktrees/app-in-shell/apps/terminal/dist"
+  "source": "harness, apps/terminal/dist"
  },
  "bad": {
   "url": "https://confidential.unrealized.trade/",
