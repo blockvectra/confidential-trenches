@@ -24,7 +24,7 @@ const LAUNCHES = {
   "firefox.launch": "await firefox.launch({ headless: false });",
   "a bracket launch": 'await chromium["launch"]({});',
   "launchPersistentContext": "const ctx = await chromium.launchPersistentContext(profile);",
-  "a user's own profile": 'await chromium.launchPersistentContext("/Users/me/Library/Application Support/Google/Chrome");',
+  "a user's own profile": `await chromium.launchPersistentContext(${JSON.stringify(["", "Users", "me", "Library", "Application Support", "Google", "Chrome"].join("/"))});`,
   "connectOverCDP": 'const b = await chromium.connectOverCDP("http://127.0.0.1:9222");',
   "launchServer": "const server = await chromium.launchServer();",
 };
