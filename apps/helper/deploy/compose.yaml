@@ -103,6 +103,8 @@ services:
     volumes:
       - helper_data:/app/data
     restart: unless-stopped
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
     # any stop of the helper lets its drain finish (src/server.ts STOP_MS, 50 s), as redeploy.sh's `docker stop -t 60` does
     stop_grace_period: 60s
     read_only: true
@@ -125,6 +127,8 @@ services:
     # caddy 2.11.6 on Alpine, pinned by its multi-arch index digest (Docker Hub tag API, read 2026-11-01 00:41Z)
     image: caddy:2.11.6-alpine@sha256:d44355d3c2149dc580ce2cac735955d1c08d3d00882c30489c241aa51a5c10d9
     restart: unless-stopped
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
     depends_on: [helper]
     environment:
       HELPER_SITE: ${HELPER_SITE:-api.confidential.unrealized.trade}
