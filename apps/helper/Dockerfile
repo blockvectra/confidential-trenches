@@ -3,8 +3,8 @@
 #   docker build -f apps/helper/Dockerfile --build-arg HELPER_COMMIT=<40 hex> .
 # The root .dockerignore lets in only what these COPY lines read. `pnpm deploy` is not used: it copies the kit under
 # node_modules, where Node 24 refuses to strip types (ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING).
-# node 24.22.1 on Alpine 3.23, pinned by its multi-arch index digest (Docker Hub tag API, read 2026-11-01 00:41Z)
-FROM node:24.22.1-alpine3.23@sha256:0468540aa58203ff9e40c2aab3907c52644ab818af6176b1c70a026137dc92a2 AS deps
+# node 24.24.0 on Alpine 3.24, pinned by its multi-arch index digest (Docker Hub)
+FROM node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS deps
 WORKDIR /app
 # the manifests first, so a source change reuses the install layer
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -16,7 +16,7 @@ RUN corepack enable pnpm && pnpm --version | grep -qx '10.33.1'
 # the helper and what it depends on (the kit and their pinned libraries), as the lockfile has them, no dev dependency
 RUN pnpm install --frozen-lockfile --prod --filter "@confidential-trenches/helper..."
 
-FROM node:24.22.1-alpine3.23@sha256:0468540aa58203ff9e40c2aab3907c52644ab818af6176b1c70a026137dc92a2
+FROM node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
 ENV NODE_ENV=production PORT=8080
 WORKDIR /app
 COPY --from=deps /app/node_modules/ node_modules/
